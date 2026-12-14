@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro Arcade Game Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0722;--panel:#191038;--panel2:#231750;--line:#4b32a0;--pink:#ff4fd8;--cyan:#37e6ff;--yellow:#ffd23f;--green:#3dff9a;--red:#ff5c7a;--text:#f1ecff;--muted:#a99bd6;--pixel:'Press Start 2P',Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,'Segoe UI',sans-serif;color:var(--text);min-height:100vh;padding:16px;
+ background:radial-gradient(circle at 20% 0%,#3a1670 0,transparent 45%),radial-gradient(circle at 90% 100%,#0e3b6b 0,transparent 45%),var(--bg)}
+.window{max-width:1280px;margin:0 auto;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#120a2c;box-shadow:0 0 45px #7a3cff55}
+.titlebar{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;background:#080417;font-size:13px;color:var(--muted)}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-left:7px;background:var(--yellow)}
+.dots i:nth-child(2){background:var(--green)}.dots i:nth-child(3){background:var(--red)}
+.layout{display:grid;grid-template-columns:215px minmax(0,1fr) 255px;min-height:780px}
+aside{background:var(--panel);padding:16px 12px}
+.left{border-right:2px solid var(--line)}.right{border-left:2px solid var(--line)}
+.logo{text-align:center;margin-bottom:16px}
+.logo svg{width:96px;filter:drop-shadow(0 0 10px var(--pink))}
+.logo h1{font:13px/1.8 var(--pixel);margin-top:6px}
+.logo h1 span{color:var(--pink);text-shadow:0 0 10px var(--pink)}
+nav button{display:block;width:100%;text-align:left;margin-bottom:6px;padding:10px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);font:600 14px Poppins,sans-serif;cursor:pointer;transition:.15s}
+nav button:hover{background:var(--panel2);transform:translateX(3px)}
+nav button.active{background:linear-gradient(90deg,#7b2ff7,#c0309f);border-color:var(--pink)}
+main{padding:18px;min-width:0}
+.banner{text-align:center;border:2px solid var(--pink);border-radius:14px;padding:20px 12px;background:linear-gradient(135deg,#34146b,#1c0f46);box-shadow:inset 0 0 30px #ff4fd833;margin-bottom:18px}
+.banner h2{font:clamp(12px,1.7vw,19px)/1.7 var(--pixel);color:var(--yellow);text-shadow:0 0 12px #ffb300}
+.banner p{color:var(--muted);font-size:14px;margin-top:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.gcard{border-radius:16px;padding:18px 14px;text-align:center;border:2px solid;display:flex;flex-direction:column;gap:10px;align-items:center;transition:.2s}
+.gcard:hover{transform:translateY(-6px);box-shadow:0 10px 30px #0008}
+.gcard .ico{font-size:58px;line-height:1.2}
+.gcard h3{font:11px/1.6 var(--pixel)}
+.gcard p{font-size:12px;color:#e6dcff;flex:1}
+.g0{background:linear-gradient(#14583f,#0b2b26);border-color:var(--green)}
+.g1{background:linear-gradient(#173a8a,#0e1b45);border-color:var(--cyan)}
+.g2{background:linear-gradient(#7a1f68,#35103a);border-color:var(--pink)}
+.btn{border:0;border-radius:9px;padding:10px 16px;font:600 13px Poppins,sans-serif;cursor:pointer;color:#14092e;background:var(--yellow);box-shadow:0 4px 0 #0006}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0006}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:var(--cyan)}.btn.pink{background:var(--pink)}.btn.red{background:var(--red)}.btn.green{background:var(--green)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.panel:first-child{margin-top:0}
+h2.title{font:15px/1.6 var(--pixel);color:var(--cyan);margin-bottom:14px;text-shadow:0 0 10px #37e6ff88}
+h3.sub{font-size:15px;margin-bottom:10px;color:var(--yellow)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mt{margin-top:12px}
+input,select{background:#0b0620;color:var(--text);border:2px solid var(--line);border-radius:9px;padding:9px 11px;font:14px Poppins,sans-serif;outline:0;min-width:150px}
+input:focus,select:focus{border-color:var(--cyan)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--cyan);border-bottom:2px solid var(--line);padding:8px}
+td{padding:8px;border-bottom:1px solid #ffffff12}
+.muted{color:var(--muted);font-size:13px}
+.hs{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;margin-bottom:7px;border-radius:9px;background:var(--panel2);font-size:13px}
+.hs:first-child{border:1px solid var(--yellow)}
+.hs b{color:var(--yellow)}
+.side h3{font:11px/1.6 var(--pixel);color:var(--yellow);margin-bottom:12px}
+.chip{display:inline-block;padding:6px 12px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);font-size:12px}
+.center{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+canvas{width:min(100%,400px);aspect-ratio:1;border:3px solid var(--green);border-radius:10px;background:#07140f;box-shadow:0 0 20px #3dff9a55}
+.pad{display:grid;grid-template-columns:repeat(3,54px);gap:6px}
+.pad button{height:42px}
+.ttt{display:grid;grid-template-columns:repeat(3,minmax(0,100px));gap:8px;width:100%;justify-content:center}
+.ttt button{aspect-ratio:1;font:28px var(--pixel);background:var(--panel2);border:2px solid var(--line);border-radius:12px;cursor:pointer;color:var(--cyan)}
+.ttt button.O{color:var(--pink)}.ttt button.win{border-color:var(--yellow);box-shadow:0 0 18px var(--yellow)}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,82px));gap:9px;width:100%;justify-content:center}
+.mem button{aspect-ratio:1;font-size:30px;border-radius:12px;border:2px solid var(--pink);background:linear-gradient(135deg,#5b23a8,#2a1260);color:#fff;cursor:pointer}
+.mem button.up{background:#f4eaff;color:#222}.mem button.done{background:#145c40;border-color:var(--green)}
+.struct{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.node{padding:8px 12px;border-radius:8px;border:2px solid var(--cyan);background:#0e2748}
+pre{background:#07041a;border:1px solid var(--line);border-radius:10px;padding:12px;font:12.5px/1.7 Consolas,monospace;white-space:pre-wrap;color:#c9ffdf}
+.tree ul{list-style:none;margin-left:14px;border-left:2px dashed var(--line);padding-left:14px}
+.tree span{display:inline-block;margin:3px 0;padding:3px 11px;border-radius:7px;background:var(--panel2);border:1px solid var(--line);font-size:13px}
+svg.map{width:100%;max-width:560px;display:block;margin:auto}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,160px);visibility:hidden;max-width:92vw;padding:12px 20px;border-radius:10px;background:#fff;color:#1b0d3d;font-weight:600;font-size:13px;transition:.25s;z-index:20}
+#toast.show{transform:translate(-50%,0);visibility:visible}#toast.err{background:var(--red);color:#fff}
+#exit{position:fixed;inset:0;background:#07031af5;display:none;place-content:center;justify-items:center;gap:22px;text-align:center;padding:20px;z-index:30}
+#exit h2{font:16px/2 var(--pixel);color:var(--pink)}
+footer{padding:10px;text-align:center;font-size:12px;color:var(--muted);border-top:2px solid var(--line);background:#080417}
+@media(max-width:980px){.layout{grid-template-columns:1fr}.left,.right{border:0}nav{display:flex;flex-wrap:wrap;gap:6px}nav button{width:auto;margin:0}}
+/* Tic-Tac-Toe loader */
+#loader{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;cursor:pointer;background:linear-gradient(160deg,#a64dff,#5a1fd1 55%,#2c0d86);transition:opacity .5s,visibility .5s}
+#loader.hide{opacity:0;visibility:hidden}
+#loader svg{width:min(60vw,220px);overflow:visible;fill:none;stroke-linecap:round}
+#loader .d{stroke-dasharray:1;stroke-dashoffset:1;animation:3s ease-in-out infinite}
+#loader .g{stroke:#ffffff66;stroke-width:6;animation-name:dg}
+#loader .x{stroke:#ffc83d;stroke-width:11}#loader .o{stroke:#37e6ff;stroke-width:11}
+#loader .w{stroke:#fff;stroke-width:9;animation-name:dw}
+#loader .m1{animation-name:m1}#loader .m2{animation-name:m2}#loader .m3{animation-name:m3}#loader .m4{animation-name:m4}#loader .m5{animation-name:m5}
+@keyframes dg{0%{stroke-dashoffset:1;opacity:0}1%{opacity:1}15%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes m1{0%,15%{stroke-dashoffset:1;opacity:0}16%{opacity:1}25%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes m2{0%,25%{stroke-dashoffset:1;opacity:0}26%{opacity:1}35%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes m3{0%,35%{stroke-dashoffset:1;opacity:0}36%{opacity:1}45%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes m4{0%,45%{stroke-dashoffset:1;opacity:0}46%{opacity:1}55%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes m5{0%,55%{stroke-dashoffset:1;opacity:0}56%{opacity:1}65%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes dw{0%,66%{stroke-dashoffset:1;opacity:0}67%{opacity:1}78%,90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+#loader p{font:12px var(--pixel);letter-spacing:2px;animation:blink 1s infinite alternate}
+@keyframes blink{to{opacity:.35}}
+/* Tic-Tac-Toe skin */
+.xo{background:linear-gradient(165deg,#a64dff,#5a1fd1 55%,#33109a);border:0}
+.xo h2.title{color:#fff;text-shadow:0 3px 0 #0004}
+.xo .ttt button{background:#fff;border:0;box-shadow:0 5px 0 #0003;color:#f5a800}
+.xo .ttt button.O{color:#7b2ff7}
+.xo .ttt button.win{background:#fff3b0;box-shadow:0 0 22px #ffe45c}
+.preview{display:grid;grid-template-columns:repeat(3,58px);gap:9px}
+.preview i{height:58px;border-radius:10px;background:#fff;display:grid;place-content:center;font:normal 700 34px/1 Poppins,sans-serif;color:#f5a800}
+.preview i.f{background:#ffffff30;color:#ffc83d}
+.pill{width:min(100%,300px);padding:14px;border:0;border-bottom:4px solid #f5a800;border-radius:40px;background:linear-gradient(#5be4f0,#4a78e8);color:#1c0b55;font:700 17px Poppins,sans-serif;cursor:pointer}
+.pill:hover{filter:brightness(1.1)}
+/* Neon snake skin */
+.neon{background:radial-gradient(circle at 50% 110%,#c0148f 0,#4a0845 40%,#14031a 80%);border-color:#ff4fb8}
+.neon h2.title,.big{color:#fff;text-shadow:0 0 8px #ff4fd8,0 0 24px #ff4fd8}
+.neon canvas{border-color:#ff4fb8;background:#1a0520;box-shadow:0 0 28px #ff2fa877}
+.big{font:clamp(20px,4vw,32px)/1.5 var(--pixel)}
+.beads{display:flex;gap:2px}
+.beads i{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#ff9fe0);box-shadow:0 0 12px #ff4fd8;animation:bob .9s ease-in-out infinite alternate}
+.beads i:nth-child(2){animation-delay:.15s}.beads i:nth-child(3){animation-delay:.3s}.beads i:nth-child(4){animation-delay:.45s}
+@keyframes bob{to{transform:translateY(-14px)}}
+.playbig{width:130px;height:68px;font-size:30px;color:#fff;cursor:pointer;border:3px solid #ffb0c8;background:linear-gradient(#ff3d86,#ff6a6a);box-shadow:0 0 26px #ff3d86}
+.playbig:hover{transform:scale(1.06)}
+.stats{display:flex;gap:40px;font:13px var(--pixel);line-height:2.4}
+.stage{position:relative;width:min(100%,400px)}.stage canvas{width:100%;display:block}
+.over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;border-radius:10px;background:#16031ced}
+.over .num{font:34px var(--pixel);color:#ffe93d;text-shadow:0 0 18px #ff3d3d}
+</style>
+</head>
+<body>
+<div id="loader" role="status" aria-label="Loading, click to skip">
+  <svg viewBox="0 0 180 180">
+    <path class="d g" pathLength="1" d="M60 5V175"/><path class="d g" pathLength="1" d="M120 5V175"/><path class="d g" pathLength="1" d="M5 60H175"/><path class="d g" pathLength="1" d="M5 120H175"/>
+    <path class="d x m1" pathLength="1" d="M15 15L45 45M45 15L15 45"/>
+    <circle class="d o m2" pathLength="1" cx="150" cy="30" r="17"/>
+    <path class="d x m3" pathLength="1" d="M75 75L105 105M105 75L75 105"/>
+    <circle class="d o m4" pathLength="1" cx="30" cy="150" r="17"/>
+    <path class="d x m5" pathLength="1" d="M135 135L165 165M165 135L135 165"/>
+    <path class="d w" pathLength="1" d="M8 8L172 172"/>
+  </svg>
+  <p>LOADING...</p>
+</div>
+<div class="window">
+  <div class="titlebar"><span>🎮 Retro Arcade Game Hub</span><span class="dots"><i></i><i></i><i></i></span></div>
+  <div class="layout">
+    <aside class="left">
+      <div class="logo">
+        <svg viewBox="0 0 100 64" aria-hidden="true">
+          <rect x="4" y="10" width="92" height="46" rx="23" fill="#8b46ff"/>
+          <path d="M22 33h20M32 23v20" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="68" cy="26" r="5" fill="#ffd23f"/><circle cx="79" cy="36" r="5" fill="#ff4fd8"/><circle cx="62" cy="40" r="5" fill="#37e6ff"/>
+        </svg>
+        <h1>RETRO<br>ARCADE<br><span>GAME HUB</span></h1>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <main id="main"></main>
+    <aside class="right side">
+      <h3>🏆 High Scores</h3>
+      <div id="scores"></div>
+      <h3 style="margin-top:22px">📍 Current Level</h3>
+      <span class="chip" id="curLevel"></span>
+      <h3 style="margin-top:22px">⏳ Waiting Queue</h3>
+      <div id="sideQueue" class="muted"></div>
+      <button class="btn red" id="reset" style="margin-top:24px;width:100%">Reset all data</button>
+    </aside>
+  </div>
+  <footer>Data Structures Lab · Spring 2026 · Instructor: Fizza Asif · Team: Abira Farooqi | Naima Kanwal | Aliza Khan</footer>
+</div>
+<div id="toast"></div>
+<div id="exit"><h2>Thanks for playing<br>Retro Arcade Hub.<br>Goodbye!</h2><button class="btn" id="back">Return to hub</button></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   DATA STRUCTURES (all written manually with linked nodes)
+   ===================================================================== */
+
+// 1. LINKED LIST: players
+class PlayerList {
+  constructor(){ this.head=null; this.count=0; this.nextId=1; }
+  size(){ return this.count; }
+  insert(name){                                   // insert at tail
+    const n={id:this.nextId++,name,totalScore:0,gamesPlayed:0,next:null};
+    if(!this.head) this.head=n;
+    else { let c=this.head; while(c.next) c=c.next; c.next=n; }
+    this.count++; return n;
+  }
+  search(name){                                   // case-insensitive
+    const k=name.toLowerCase();
+    for(let c=this.head;c;c=c.next) if(c.name.toLowerCase()===k) return c;
+    return null;
+  }
+  remove(name){
+    const k=name.toLowerCase(); let prev=null;
+    for(let c=this.head;c;prev=c,c=c.next)
+      if(c.name.toLowerCase()===k){ if(prev) prev.next=c.next; else this.head=c.next; this.count--; return true; }
+    return false;
+  }
+  sortByScore(){                                  // bubble sort, swaps node data
+    if(!this.head) return;
+    let swapped;
+    do{
+      swapped=false;
+      for(let c=this.head;c.next;c=c.next)
+        if(c.totalScore<c.next.totalScore){
+          for(const f of ["id","name","totalScore","gamesPlayed"]){ const t=c[f]; c[f]=c.next[f]; c.next[f]=t; }
+          swapped=true;
+        }
+    }while(swapped);
+  }
+}
+
+// 1b. LINKED LIST: game history
+class HistoryList {
+  constructor(){ this.head=null; this.tail=null; }
+  add(player,game,level,score){
+    const n={player,game,level,score,next:null};
+    if(!this.head) this.head=this.tail=n; else { this.tail.next=n; this.tail=n; }
+  }
+  removeFor(player){
+    const k=player.toLowerCase(); let removed=0, prev=null, c=this.head;
+    while(c){
+      if(c.player.toLowerCase()===k){
+        if(prev) prev.next=c.next; else this.head=c.next;
+        if(c===this.tail) this.tail=prev;
+        removed++;
+      } else prev=c;
+      c=c.next;
+    }
+    return removed;
+  }
+}
+
+// 2. QUEUE (FIFO)
+class Queue {
+  constructor(){ this.front=null; this.rear=null; this.count=0; }
+  enqueue(v){ const n={v,next:null}; if(!this.rear) this.front=this.rear=n; else { this.rear.next=n; this.rear=n; } this.count++; }
+  dequeue(){ if(!this.front) return null; const v=this.front.v; this.front=this.front.next; if(!this.front) this.rear=null; this.count--; return v; }
+  peek(){ return this.front ? this.front.v : null; }
+  isEmpty(){ return !this.front; }
+  contains(name){ for(let c=this.front;c;c=c.next) if(String(c.v).toLowerCase()===String(name).toLowerCase()) return true; return false; }
+  toString(){ if(!this.front) return "(queue is empty)"; let a="FRONT -> ", c=this.front; for(;c;c=c.next) a+="["+c.v+"]"+(c.next?" -> ":""); return a+" <- REAR"; }
+}
+
+// 3. STACK (LIFO)
+class Stack {
+  constructor(){ this.top=null; }
+  push(mv){ this.top={mv,next:this.top}; }
+  pop(){ if(!this.top) return null; const m=this.top.mv; this.top=this.top.next; return m; }
+  peek(){ return this.top ? this.top.mv : null; }
+  toString(){ if(!this.top) return "(stack is empty)"; let a="TOP -> ", c=this.top; for(;c;c=c.next) a+=fmtMove(c.mv)+(c.next?" -> ":""); return a+" <- BOTTOM"; }
+}
+const fmtMove = m => `${m.symbol}(${m.row+1},${m.col+1})`;
+
+// 4. TREE (first-child / next-sibling)
+class GameTree {
+  constructor(){ this.root=null; }
+  find(n,name){ if(!n) return null; if(n.name===name) return n; for(let c=n.firstChild;c;c=c.nextSibling){ const r=this.find(c,name); if(r) return r; } return null; }
+  insert(parent,name){
+    const n={name,firstChild:null,nextSibling:null};
+    if(!parent){ if(this.root) return false; this.root=n; return true; }
+    const p=this.find(this.root,parent); if(!p) return false;
+    if(!p.firstChild) p.firstChild=n; else { let c=p.firstChild; while(c.nextSibling) c=c.nextSibling; c.nextSibling=n; }
+    return true;
+  }
+  preorder(n=this.root,out=""){ if(!n) return out; out+=n.name+"  "; for(let c=n.firstChild;c;c=c.nextSibling) out=this.preorder(c,out); return out; }
+  inorder(n=this.root,out=""){
+    if(!n) return out; let c=n.firstChild;
+    out=this.inorder(c,out); out+=n.name+"  ";
+    if(c) for(c=c.nextSibling;c;c=c.nextSibling) out=this.inorder(c,out);
+    return out;
+  }
+  postorder(n=this.root,out=""){ if(!n) return out; for(let c=n.firstChild;c;c=c.nextSibling) out=this.postorder(c,out); return out+n.name+"  "; }
+  html(n=this.root){ let kids=""; for(let c=n.firstChild;c;c=c.nextSibling) kids+=this.html(c); return `<li><span>${n.name}</span>${kids?`<ul>${kids}</ul>`:""}</li>`; }
+}
+
+// 5. GRAPH (undirected adjacency list)
+class LevelGraph {
+  constructor(){ this.names=[]; this.adj=[]; }
+  get V(){ return this.names.length; }
+  addVertex(name){ this.names[this.V]=name; this.adj[this.V-1]=null; }
+  connected(u,v){ for(let e=this.adj[u];e;e=e.next) if(e.to===v) return true; return false; }
+  addEdge(u,v){ if(u===v||this.connected(u,v)) return false; this.adj[u]={to:v,next:this.adj[u]}; this.adj[v]={to:u,next:this.adj[v]}; return true; }
+  neighbours(v){ const a=[]; for(let e=this.adj[v];e;e=e.next) a[a.length]=e.to; return a; }
+  bfs(src,dst){
+    const visited=[], parent=[], order=[], q=new Queue();
+    visited[src]=true; parent[src]=-1; q.enqueue(src);
+    while(!q.isEmpty()){
+      const u=q.dequeue(); order[order.length]=u;
+      for(let e=this.adj[u];e;e=e.next) if(!visited[e.to]){ visited[e.to]=true; parent[e.to]=u; q.enqueue(e.to); }
+    }
+    const path=[];
+    if(visited[dst]) for(let v=dst;v!==-1;v=parent[v]) path.unshift(v);
+    return {order,path};
+  }
+  dfs(src){ const visited=[], order=[]; const rec=u=>{ visited[u]=true; order[order.length]=u; for(let e=this.adj[u];e;e=e.next) if(!visited[e.to]) rec(e.to); }; rec(src); return order; }
+  list(a){ return a.map(v=>this.names[v]).join("  "); }
+}
+
+/* =====================================================================
+   APP STATE
+   ===================================================================== */
+const GAMES=["Snake","Tic-Tac-Toe","Memory Match"], LEVELS=["Easy","Medium","Hard"];
+const gameOf=v=>Math.floor(v/3), diffOf=v=>v%3, levelLabel=v=>GAMES[gameOf(v)]+" - "+LEVELS[diffOf(v)];
+let players=new PlayerList(), history_=new HistoryList(), waiting=new Queue(), currentLevel=0;
+const tree=new GameTree(), graph=new LevelGraph();
+
+(function buildWorld(){
+  tree.insert("","Arcade Hub");
+  ["Arcade","Board","Puzzle"].forEach((c,i)=>tree.insert("Arcade Hub",c));
+  tree.insert("Arcade","Snake"); tree.insert("Board","Tic-Tac-Toe"); tree.insert("Puzzle","Memory Match");
+  GAMES.forEach(g=>LEVELS.forEach(l=>tree.insert(g,l)));
+  GAMES.forEach(g=>LEVELS.forEach(l=>graph.addVertex(g.substring(0,5)+"-"+l)));
+  for(let g=0;g<3;g++){ graph.addEdge(g*3,g*3+1); graph.addEdge(g*3+1,g*3+2); }
+  [[0,3],[3,6],[1,4],[4,7],[5,8]].forEach(e=>graph.addEdge(e[0],e[1]));
+})();
+
+// Save / load (browser storage)
+const KEY="retroArcadeHub.v1";
+function save(){
+  const p=[],h=[],q=[];
+  for(let c=players.head;c;c=c.next) p.push([c.id,c.name,c.totalScore,c.gamesPlayed]);
+  for(let c=history_.head;c;c=c.next) h.push([c.player,c.game,c.level,c.score]);
+  for(let c=waiting.front;c;c=c.next) q.push(c.v);
+  try{ localStorage.setItem(KEY,JSON.stringify({p,h,q,next:players.nextId,cur:currentLevel})); }catch(e){}
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY)); if(!d) return;
+    d.p.forEach(r=>{ const n=players.insert(r[1]); n.id=r[0]; n.totalScore=r[2]; n.gamesPlayed=r[3]; });
+    d.h.forEach(r=>history_.add(...r)); d.q.forEach(v=>waiting.enqueue(v));
+    players.nextId=d.next; currentLevel=d.cur;
+  }catch(e){}
+}
+
+// Looked up by name every time, because sorting swaps data between nodes
+function recordResult(name,level,score){
+  const p=name && players.search(name); if(!p) return;      // guests are not recorded
+  p.totalScore+=score; p.gamesPlayed++;
+  history_.add(p.name,GAMES[gameOf(level)],LEVELS[diffOf(level)],score);
+}
+
+/* =====================================================================
+   UI HELPERS
+   ===================================================================== */
+const $=s=>document.querySelector(s), main=$("#main");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let cleanup=null, toastTimer, activePlayer="";
+function toast(msg,err){ const t=$("#toast"); t.textContent=msg; t.className="show"+(err?" err":""); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.className="",3200); }
+function playerNames(){ const a=[]; for(let c=players.head;c;c=c.next) a.push(c.name); return a.sort((x,y)=>x.localeCompare(y)); }
+const options=(sel,first)=>(first?`<option value="">${first}</option>`:"")+playerNames().map(n=>`<option ${n===sel?"selected":""}>${esc(n)}</option>`).join("");
+
+function refresh(){
+  players.sortByScore();
+  let h="",r=1;
+  for(let c=players.head;c&&r<=7;c=c.next,r++) h+=`<div class="hs"><span>${["🥇","🥈","🥉"][r-1]||r+"."} ${esc(c.name)}</span><b>${c.totalScore}</b></div>`;
+  $("#scores").innerHTML=h||'<p class="muted">No players yet. Register to get on the board!</p>';
+  $("#curLevel").textContent=levelLabel(currentLevel);
+  $("#sideQueue").textContent=waiting.isEmpty()?"Queue is empty":waiting.toString();
+  save();
+}
+
+const PAGES=[["home","🏠 Home"],["register","📝 Register"],["play","▶️ Play"],["leaderboard","🏆 Leaderboard"],["history","📜 History"],["queue","⏳ Queue"],["categories","🌳 Categories"],["levels","🗺️ Levels"],["demo","🧪 DSA Demo"],["exit","🚪 Exit"]];
+$("#nav").innerHTML=PAGES.map(p=>`<button data-p="${p[0]}">${p[1]}</button>`).join("");
+$("#nav").onclick=e=>{ const b=e.target.closest("button"); if(b) go(b.dataset.p); };
+function stopGame(){ if(cleanup){ cleanup(); cleanup=null; } }
+function setActive(p){ document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.p===p)); }
+function go(p){
+  if(p==="exit"){ stopGame(); show("home"); $("#exit").style.display="grid"; return; }
+  show(p);
+}
+function show(p){ stopGame(); setActive(p); screens[p](); refresh(); }
+$("#back").onclick=()=>$("#exit").style.display="none";
+$("#reset").onclick=()=>{
+  if(!confirm("Delete all players, history and the queue?")) return;
+  players=new PlayerList(); history_=new HistoryList(); waiting=new Queue(); currentLevel=0; activePlayer=""; show("home");
+};
+
+/* =====================================================================
+   SCREENS
+   ===================================================================== */
+const screens={
+home(){
+  const info=[["🐍","Eat food and grow. Easy walls wrap; harder levels pay more."],["❌⭕","Two players or Guest, with stack-powered undo."],["🃏","Flip cards and find every pair in the fewest moves."]];
+  main.innerHTML=`<div class="banner"><h2>✨ Welcome to the Arcade! 🏆</h2><p>Choose a game and test your skills!</p></div>
+  <div class="cards">${GAMES.map((g,i)=>`<div class="gcard g${i}"><h3>${g}</h3><div class="ico">${info[i][0]}</div><p>${info[i][1]}</p><button class="btn" data-g="${i}">PLAY</button></div>`).join("")}</div>
+  <div class="panel"><h3 class="sub">Quick start</h3><p class="muted">1. Register a player. &nbsp;2. Open Play and pick your name. &nbsp;3. Play your level, or move along the level map to another one.</p>
+  <div class="row mt"><button class="btn pink" id="r">Register player</button><button class="btn alt" id="l">View level map</button></div></div>`;
+  main.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{
+    const target=+b.dataset.g*3;
+    if(!players.size()){ show("register"); toast("Register a player first.",true); return; }
+    let msg="";
+    if(gameOf(currentLevel)!==+b.dataset.g){            // travel along the graph's shortest path
+      const path=graph.bfs(currentLevel,target).path; currentLevel=target;
+      msg="Travelled: "+path.map(v=>graph.names[v]).join(" → ");
+    }
+    show("play"); if(msg) toast(msg);
+  });
+  $("#r").onclick=()=>show("register"); $("#l").onclick=()=>show("levels");
+},
+
+register(){
+  let rows=""; for(let c=players.head;c;c=c.next) rows+=`<tr><td>${c.id}</td><td>${esc(c.name)}</td><td>${c.totalScore}</td><td>${c.gamesPlayed}</td></tr>`;
+  main.innerHTML=`<div class="panel"><h2 class="title">Player Registration</h2>
+  <form class="row" id="f"><input id="n" placeholder="Enter player name" autocomplete="off"><button class="btn green">Register</button></form>
+  <p class="muted mt">3-15 characters, starts with a letter. Letters, digits, spaces and _ only.</p></div>
+  <div class="panel scroll"><h3 class="sub">Registered players (${players.size()})</h3>${rows?`<table><tr><th>ID</th><th>Name</th><th>Score</th><th>Games</th></tr>${rows}</table>`:'<p class="muted">(no players registered)</p>'}</div>`;
+  $("#f").onsubmit=e=>{
+    e.preventDefault(); const n=$("#n").value.trim();
+    if(n.length<3||n.length>15) return toast("Name must be 3-15 characters long.",true);
+    if(!/^[A-Za-z]/.test(n)) return toast("Name must start with a letter.",true);
+    if(!/^[A-Za-z0-9 _]+$/.test(n)) return toast("Only letters, digits, spaces and '_' are allowed.",true);
+    if(players.search(n)) return toast("That name is already taken.",true);
+    const p=players.insert(n), id=p.id; activePlayer=n; show("register"); toast(`Welcome, ${n}! Your player ID is ${id}.`);
+  };
+  $("#n").focus();
+},
+
+play(){
+  if(!players.size()){ main.innerHTML=`<div class="panel center"><h2 class="title">Play</h2><p>No players registered yet. Register first.</p><button class="btn" id="r">Register</button></div>`; $("#r").onclick=()=>show("register"); return; }
+  if(!players.search(activePlayer)) activePlayer="";
+  const g=gameOf(currentLevel);
+  main.innerHTML=`<div class="panel"><h2 class="title">Play</h2><div class="row"><label>Player</label><select id="p">${options(activePlayer,"-- select your name --")}</select>
+  </div></div>
+  <div class="panel center"><span class="chip">Current level: <b>${levelLabel(currentLevel)}</b></span><button class="btn green" id="start">▶ Play this level</button></div>
+  <div class="panel"><h3 class="sub">Move to a connected level</h3><div class="row">${graph.neighbours(currentLevel).map(v=>`<button class="btn alt" data-v="${v}">[${v+1}] ${levelLabel(v)}</button>`).join("")}</div></div>`;
+  $("#p").onchange=e=>activePlayer=e.target.value;
+  main.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{ currentLevel=+b.dataset.v; show("play"); toast("Moved to "+levelLabel(currentLevel)+"."); });
+  $("#start").onclick=()=>{
+    const name=$("#p").value; if(!name) return toast("Select your player name first.",true);
+    const level=currentLevel;
+    if(gameOf(level)===0) snakeIntro(name,level);
+    else if(gameOf(level)===2) playMemory(name,level);
+    else tttSelect(name,level);
+  };
+},
+
+leaderboard(){
+  players.sortByScore(); let rows="",r=1;
+  for(let c=players.head;c;c=c.next,r++) rows+=`<tr><td>${r}</td><td>${esc(c.name)}</td><td>${c.totalScore}</td><td>${c.gamesPlayed}</td></tr>`;
+  main.innerHTML=`<div class="panel scroll"><h2 class="title">Leaderboard</h2>${rows?`<table><tr><th>Rank</th><th>Name</th><th>Score</th><th>Games</th></tr>${rows}</table>`:'<p class="muted">(no players registered)</p>'}</div>`;
+},
+
+history(){
+  main.innerHTML=`<div class="panel"><h2 class="title">Game History</h2><div class="row"><input id="q" placeholder="Player name"><button class="btn alt" id="s">Search</button><button class="btn" id="a">Show all</button><button class="btn red" id="d">Delete records</button></div><p class="mt" id="info"></p></div><div class="panel scroll" id="out"></div>`;
+  const list=filter=>{
+    const k=filter.toLowerCase(); let rows="",i=0;
+    for(let c=history_.head;c;c=c.next){ if(k&&c.player.toLowerCase()!==k) continue; rows+=`<tr><td>${++i}</td><td>${esc(c.player)}</td><td>${c.game}</td><td>${c.level}</td><td>${c.score}</td></tr>`; }
+    $("#out").innerHTML=rows?`<table><tr><th>#</th><th>Player</th><th>Game</th><th>Level</th><th>Score</th></tr>${rows}</table>`:'<p class="muted">(no records found)</p>';
+  };
+  const name=()=>{ const n=$("#q").value.trim(); if(!n) toast("Name cannot be empty.",true); return n; };
+  $("#a").onclick=()=>{ $("#info").textContent=""; list(""); };
+  $("#s").onclick=()=>{ const n=name(); if(!n) return; const p=players.search(n); $("#info").textContent=p?`Total score: ${p.totalScore} in ${p.gamesPlayed} game(s)`:""; list(n); };
+  $("#d").onclick=()=>{ const n=name(); if(!n) return; const k=history_.removeFor(n); $("#info").textContent=""; list(""); save(); toast(`Deleted ${k} record(s).`); };
+  list("");
+},
+
+queue(){
+  let nodes=""; for(let c=waiting.front;c;c=c.next) nodes+=`<span class="node">${esc(c.v)}</span>${c.next?"→":""}`;
+  main.innerHTML=`<div class="panel"><h2 class="title">Waiting Queue</h2><div class="struct">${nodes?"<b>FRONT →</b>"+nodes+"<b>← REAR</b>":'<span class="muted">(queue is empty)</span>'}</div></div>
+  <div class="panel"><h3 class="sub">Join the queue</h3><div class="row"><select id="p">${options("","-- select player --")}</select><button class="btn green" id="j">Join</button><button class="btn alt" id="k">Who is next? (peek)</button></div></div>
+  <div class="panel"><h3 class="sub">Start Tic-Tac-Toe with the next two players</h3><div class="row"><select id="d">${LEVELS.map((l,i)=>`<option value="${i}">${l}</option>`).join("")}</select><button class="btn pink" id="s">Start match</button></div></div>`;
+  $("#j").onclick=()=>{
+    const n=$("#p").value; if(!n) return toast(players.size()?"Select a player.":"No players registered yet. Register first.",true);
+    if(waiting.contains(n)) return toast("You are already in the queue.",true);
+    waiting.enqueue(n); show("queue"); toast(`${n} joined the queue (position ${waiting.count}).`);
+  };
+  $("#k").onclick=()=>toast(waiting.isEmpty()?"The queue is empty.":"Next player: "+waiting.peek());
+  $("#s").onclick=()=>{
+    if(waiting.count<2) return toast("Need at least 2 players in the queue.",true);
+    const level=3+(+$("#d").value), a=waiting.dequeue(), b=waiting.dequeue();
+    playTTT(a,b,level,"queue"); refresh(); toast(`Dequeued: ${a} and ${b}`);
+  };
+},
+
+categories(){
+  main.innerHTML=`<div class="panel"><h2 class="title">Game Categories (Tree)</h2><div class="tree"><ul>${tree.html()}</ul></div></div>
+  <div class="panel"><h3 class="sub">Traversals</h3><pre>Preorder : ${tree.preorder()}\n\nInorder  : ${tree.inorder()}\n\nPostorder: ${tree.postorder()}</pre></div>`;
+},
+
+levels(){
+  const opts=sel=>graph.names.map((n,i)=>`<option value="${i}" ${i===sel?"selected":""}>[${i+1}] ${n}</option>`).join("");
+  main.innerHTML=`<div class="panel"><h2 class="title">Level Map (Graph)</h2><div id="map"></div><p class="muted" style="text-align:center">Pink ring = you are here. Yellow = latest BFS path / DFS visit.</p></div>
+  <div class="panel"><div class="row"><label>From</label><select id="a">${opts(currentLevel)}</select><label>To</label><select id="b">${opts(8)}</select><button class="btn" id="bf">BFS shortest path</button><button class="btn alt" id="df">DFS reachable</button></div><pre class="mt" id="out">Choose a search above.</pre></div>
+  <div class="panel scroll"><table><tr><th>Level</th><th>Degree</th><th>Connected to</th></tr>${graph.names.map((n,i)=>{const a=graph.neighbours(i);return `<tr><td>[${i+1}] ${n}</td><td>${a.length}</td><td>${a.map(v=>graph.names[v]).join(", ")}</td></tr>`}).join("")}</table></div>`;
+  const pos=v=>[90+gameOf(v)*190,60+diffOf(v)*110];
+  const draw=(hi=[],isPath=false)=>{
+    let s='<svg class="map" viewBox="0 0 560 340">';
+    for(let u=0;u<graph.V;u++) for(const v of graph.neighbours(u)) if(u<v){
+      const [x1,y1]=pos(u),[x2,y2]=pos(v);
+      const on=isPath&&hi.some((x,i)=>i&&((x===u&&hi[i-1]===v)||(x===v&&hi[i-1]===u)));
+      s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?"#ffd23f":"#6a4fc4"}" stroke-width="${on?6:3}"/>`;
+    }
+    for(let v=0;v<graph.V;v++){
+      const [x,y]=pos(v), on=hi.includes(v);
+      s+=`<circle cx="${x}" cy="${y}" r="28" fill="${on?"#ffd23f":["#14583f","#173a8a","#7a1f68"][gameOf(v)]}" stroke="${v===currentLevel?"#ff4fd8":"#fff"}" stroke-width="${v===currentLevel?6:2}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${on?"#14092e":"#fff"}">${v+1}</text><text x="${x}" y="${y+47}" text-anchor="middle" font-size="12" fill="#f1ecff">${graph.names[v]}</text>`;
+    }
+    $("#map").innerHTML=s+"</svg>";
+  };
+  $("#bf").onclick=()=>{ const r=graph.bfs(+$("#a").value,+$("#b").value); draw(r.path,true); $("#out").textContent=`BFS visit order: ${graph.list(r.order)}\nShortest path (${r.path.length-1} step(s)): ${r.path.map(v=>graph.names[v]).join(" -> ")}`; };
+  $("#df").onclick=()=>{ const o=graph.dfs(+$("#a").value); draw(o); $("#out").textContent="DFS reachable levels: "+graph.list(o); };
+  draw();
+},
+
+demo(){
+  const items=["Linked List","Queue","Stack","Tree","Graph","Run all"];
+  main.innerHTML=`<div class="panel"><h2 class="title">DSA Demo</h2><div class="row">${items.map((n,i)=>`<button class="btn ${i===5?"pink":"alt"}" data-d="${i}">${n}</button>`).join("")}</div></div><div class="panel"><pre id="out">Pick a data structure to run its demonstration.</pre></div>`;
+  main.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.d; $("#out").textContent=i===5?demos.map(f=>f()).join("\n\n"):demos[i](); });
+}
+};
+
+/* =====================================================================
+   DSA DEMOS
+   ===================================================================== */
+const demos=[
+()=>{ const d=new PlayerList(); ["Ali","Sara","Hina"].forEach(n=>d.insert(n));
+  const dump=()=>{ let s="  ID  Name    Score  Games\n"; for(let c=d.head;c;c=c.next) s+=`  ${c.id}   ${c.name.padEnd(8)}${String(c.totalScore).padEnd(7)}${c.gamesPlayed}\n`; return s; };
+  let o='=== LINKED LIST ===\ninsert("Ali"), insert("Sara"), insert("Hina")\n'+dump();
+  o+=`search("sara") -> ${d.search("sara")?"FOUND":"NOT FOUND"}\nsearch("Zain") -> ${d.search("Zain")?"FOUND":"NOT FOUND"}\n`;
+  o+=`remove("Ali")  -> ${d.remove("Ali")?"deleted":"not found"}\n`; return o+dump(); },
+()=>{ const q=new Queue(); ["Ali","Sara","Hina"].forEach(n=>q.enqueue(n)); let o="=== QUEUE (FIFO) ===\nenqueue Ali, Sara, Hina\n"+q+"\n";
+  o+="peek()    -> "+q.peek()+"\n"; o+="dequeue() -> "+q.dequeue()+"\n"; return o+q; },
+()=>{ const s=new Stack(); let o="=== STACK (LIFO) ===\n";
+  [[0,0,"X"],[1,1,"O"],[2,2,"X"]].forEach(a=>{ const m={row:a[0],col:a[1],symbol:a[2]}; s.push(m); o+="push "+fmtMove(m)+"\n"; });
+  o+=s+"\npeek() -> "+fmtMove(s.peek())+"\n"; o+="pop()  -> "+fmtMove(s.pop())+"\n"; return o+s; },
+()=>`=== TREE ===\nPreorder : ${tree.preorder()}\nInorder  : ${tree.inorder()}\nPostorder: ${tree.postorder()}`,
+()=>{ const r=graph.bfs(0,8); return `=== GRAPH ===\nBFS visit order: ${graph.list(r.order)}\nShortest path (${r.path.length-1} step(s)): ${r.path.map(v=>graph.names[v]).join(" -> ")}\nDFS reachable levels: ${graph.list(graph.dfs(0))}`; }
+];
+
+/* =====================================================================
+   GAME 1: SNAKE
+   ===================================================================== */
+function bestSnake(name){ let b=0; for(let c=history_.head;c;c=c.next) if(c.game===GAMES[0]&&c.player===name) b=Math.max(b,c.score); return b; }
+function snakeIntro(name,level){
+  stopGame();
+  const total=(players.search(name)||{totalScore:0}).totalScore;
+  main.innerHTML=`<div class="panel center neon" style="padding:44px 16px;gap:30px"><div class="big">Neon Snake</div><div class="beads"><i></i><i></i><i></i><i></i></div>
+  <button class="playbig" id="go" aria-label="Start game">▶</button>
+  <div class="stats"><div>⭐<br>${bestSnake(name)}<br>BEST</div><div>🏆<br>${total}<br>TOTAL</div></div>
+  <span class="chip">${esc(name)} · ${LEVELS[diffOf(level)]}</span><button class="btn green" id="exitG">Back</button></div>`;
+  $("#go").onclick=()=>playSnake(name,level);
+  $("#exitG").onclick=()=>show("play");
+}
+function playSnake(name,level){
+  stopGame();
+  const diff=diffOf(level), W=diff===2?8:10, wrap=diff===0, speed=[330,250,190][diff];
+  let snake=[0,1,2].map(i=>({x:Math.floor(W/2)-i,y:Math.floor(W/2)})), dir={x:1,y:0}, turns=[], food, eaten=0, timer=null, over=false, started=false, step=false;
+  main.innerHTML=`<div class="panel center neon"><h2 class="title">Snake (${LEVELS[diff]})</h2><span class="chip">${esc(name)} · ${wrap?"walls wrap around":"walls are deadly"}</span>
+  <b id="sc">Score: 0</b><div class="stage"><canvas id="cv" width="400" height="400"></canvas><div class="over" id="ov"></div></div><p id="msg">Press an arrow key / WASD to start</p>
+  <div class="pad"><span></span><button class="btn alt" data-k="w">▲</button><span></span><button class="btn alt" data-k="a">◀</button><button class="btn alt" data-k="s">▼</button><button class="btn alt" data-k="d">▶</button></div>
+  <div class="row"><label><input type="checkbox" id="step" style="min-width:0"> Turn-based mode (Enter = keep going)</label></div>
+  <div class="row"><button class="btn" id="pause">Pause (Space)</button><button class="btn red" id="quit">Quit (Q)</button><button class="btn green" id="exitG">Back</button></div></div>`;
+  const ctx=$("#cv").getContext("2d"), cell=400/W;
+  const placeFood=()=>{ do{ food={x:Math.random()*W|0,y:Math.random()*W|0}; }while(snake.some(s=>s.x===food.x&&s.y===food.y)); };
+  const draw=()=>{
+    ctx.clearRect(0,0,400,400);
+    ctx.fillStyle="#2a0c33"; for(let y=0;y<W;y++) for(let x=0;x<W;x++) ctx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2);
+    ctx.font=`${cell*.7}px sans-serif`; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillStyle="#ffe93d"; ctx.fillText("★",(food.x+.5)*cell,(food.y+.5)*cell);
+    ctx.save(); ctx.shadowColor="#ff4fd8"; ctx.shadowBlur=14;
+    snake.forEach((s,i)=>{ ctx.fillStyle=i?"#ffb3e6":"#ffffff"; ctx.beginPath(); ctx.arc((s.x+.5)*cell,(s.y+.5)*cell,cell*.42,0,7); ctx.fill(); });
+    ctx.restore();
+  };
+  const halt=()=>{ clearInterval(timer); timer=null; };
+  const run=()=>{ halt(); if(!step&&!over) timer=setInterval(tick,speed); };
+  const end=why=>{
+    if(over) return; over=true; halt();
+    const score=eaten*10*(diff+1); recordResult(name,level,score); refresh();
+    $("#msg").innerHTML=`<b>${why}</b><br>Final score: ${score}`;
+    $("#quit").textContent="Play again"; $("#pause").disabled=true;
+    $("#ov").innerHTML=`<div class="big">Game Over</div><div>SCORE</div><div class="num">${score}</div><div>BEST ${bestSnake(name)}</div><button class="playbig" id="re" aria-label="Play again">▶</button>`;
+    $("#ov").style.display="flex"; $("#re").onclick=()=>playSnake(name,level);
+  };
+  function tick(){
+    if(over) return;
+    if(turns.length) dir=turns.shift();
+    let nx=snake[0].x+dir.x, ny=snake[0].y+dir.y;
+    if(wrap){ nx=(nx+W)%W; ny=(ny+W)%W; }
+    else if(nx<0||ny<0||nx>=W||ny>=W) return end("You hit the wall! GAME OVER");
+    const eat=nx===food.x&&ny===food.y, check=eat?snake.length:snake.length-1;
+    for(let i=0;i<check;i++) if(snake[i].x===nx&&snake[i].y===ny) return end("You bit yourself! GAME OVER");
+    snake.unshift({x:nx,y:ny});
+    if(!eat) snake.pop();
+    else { eaten++; $("#sc").textContent="Score: "+eaten*10; if(snake.length===W*W){ draw(); return end("Board full - YOU WIN!"); } placeFood(); }
+    draw();
+  }
+  const input=k=>{
+    if(over) return;
+    const d={w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}}[k];
+    const last=turns.length?turns[turns.length-1]:dir;
+    if(d && !(d.x===-last.x&&d.y===-last.y) && turns.length<2 && (d.x!==last.x||d.y!==last.y)) turns.push(d);
+    $("#msg").textContent="";
+    if(step) tick(); else if(!timer){ started=true; run(); }
+  };
+  const pause=()=>{ if(over||step) return; if(timer){ halt(); $("#msg").textContent="Paused"; } else { started=true; $("#msg").textContent=""; run(); } };
+  const key=e=>{
+    const k={ArrowUp:"w",ArrowDown:"s",ArrowLeft:"a",ArrowRight:"d"}[e.key]||e.key.toLowerCase();
+    if("wasd".includes(k)&&k.length===1){ e.preventDefault(); input(k); }
+    else if(k===" "){ e.preventDefault(); pause(); }
+    else if(k==="enter"&&step){ e.preventDefault(); input(""); }
+    else if(k==="q"&&!over) end("You quit the game.");
+  };
+  document.addEventListener("keydown",key);
+  cleanup=()=>{ over=true; halt(); document.removeEventListener("keydown",key); };
+  main.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{ b.blur(); input(b.dataset.k); });
+  $("#step").onchange=e=>{ step=e.target.checked; e.target.blur(); halt(); $("#pause").disabled=step||over; $("#msg").textContent=step?"Turn-based: each key press is one move":"Press a direction to continue"; };
+  $("#pause").onclick=e=>{ e.target.blur(); pause(); };
+  $("#quit").onclick=e=>{ e.target.blur(); if(over) playSnake(name,level); else end("You quit the game."); };
+  $("#exitG").onclick=()=>show("play");
+  placeFood(); draw();
+}
+
+/* =====================================================================
+   GAME 2: TIC-TAC-TOE (undo uses the Stack)
+   ===================================================================== */
+function tttSelect(name,level){
+  stopGame();
+  main.innerHTML=`<div class="panel center xo" style="padding:30px 16px;gap:20px"><h2 class="title">SELECT MODE</h2><span class="chip">${esc(name)} · ${LEVELS[diffOf(level)]}</span>
+  <div class="preview" aria-hidden="true">${["X","","O","X","","","X","","O"].map(v=>`<i class="${v?"f":""}">${v==="X"?"×":v==="O"?"○":""}</i>`).join("")}</div>
+  <button class="pill" id="bot">👤 vs 🤖</button><button class="pill" id="pvp">👤 vs 👤</button>
+  <div class="row"><label>Opponent for 👤 vs 👤</label><select id="o">${options("","Guest")}</select></div>
+  <button class="btn" id="b">Back</button></div>`;
+  $("#bot").onclick=()=>playTTT(name,"",level,"play",true);
+  $("#pvp").onclick=()=>{ let opp=$("#o").value; if(opp===name){ opp=""; toast("You cannot play yourself - playing against Guest.",true); } playTTT(name,opp,level,"play"); };
+  $("#b").onclick=()=>show("play");
+}
+function playTTT(n1,opp,level,from,bot){
+  stopGame();
+  const diff=diffOf(level), names=[n1,bot?"Computer":opp||"Guest"], moves=new Stack();
+  const board=[["","",""],["","",""],["","",""]];
+  let undoLeft=[99,2,0][diff], turn=0, placed=0, over=false, thinking=null;
+  main.innerHTML=`<div class="panel center xo"><h2 class="title">Tic-Tac-Toe (${LEVELS[diff]})</h2><span class="chip">${esc(names[0])} = X &nbsp;vs&nbsp; ${esc(names[1])} = O</span>
+  <b id="msg"></b><div class="ttt" id="bd">${[0,1,2,3,4,5,6,7,8].map(i=>`<button data-i="${i}" aria-label="row ${(i/3|0)+1} column ${i%3+1}"></button>`).join("")}</div>
+  <div class="row"><button class="btn alt" id="u">Undo</button><button class="btn red" id="q">Quit</button><button class="btn green" id="b">Back</button></div></div>
+  <div class="panel"><h3 class="sub">Move stack</h3><pre id="stk"></pre></div>`;
+  const cells=main.querySelectorAll("#bd button");
+  const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const at=i=>board[i/3|0][i%3];
+  const paint=()=>{
+    cells.forEach((c,i)=>{ c.textContent=at(i); c.className=at(i); });
+    $("#stk").textContent=moves.toString();
+    $("#u").textContent="Undo ("+(undoLeft===99?"unlimited":undoLeft+" left")+")";
+    $("#u").disabled=over||undoLeft<=0||!!thinking;
+    if(!over) $("#msg").textContent=`${names[turn]}'s turn (${"XO"[turn]})`;
+  };
+  const finish=(text,s1,s2)=>{
+    over=true; recordResult(n1,level,s1); recordResult(opp,level,s2); refresh();
+    paint(); $("#msg").textContent=text; $("#q").disabled=true;
+  };
+  const place=i=>{
+    const m={row:i/3|0,col:i%3,symbol:"XO"[turn]};
+    board[m.row][m.col]=m.symbol; moves.push(m); placed++;
+    const w=lines.find(l=>l.every(k=>at(k)===m.symbol));
+    if(w){ const pts=10*(diff+1); finish(`🏆 ${names[turn]} wins!${bot&&turn===1?"":` (+${pts})`}`,turn===0?pts:0,turn===1?pts:0); w.forEach(k=>cells[k].classList.add("win")); return; }
+    if(placed===9) return finish(bot?"It's a draw! (+5)":"It's a draw! (+5 each)",5,5);
+    turn=1-turn;
+    if(bot&&turn===1) thinking=setTimeout(()=>{ thinking=null; place(botMove()); },550);
+    paint();
+  };
+  // Computer: Easy is random, Medium wins or blocks, Hard also prefers centre and corners
+  const botMove=()=>{
+    const free=[0,1,2,3,4,5,6,7,8].filter(i=>!at(i));
+    const finisher=sym=>free.find(i=>lines.some(l=>l.includes(i)&&l.every(k=>k===i||at(k)===sym)));
+    let pick;
+    if(diff>0){ pick=finisher("O"); if(pick===undefined) pick=finisher("X"); }
+    if(pick===undefined&&diff===2) pick=[4,0,2,6,8].find(i=>!at(i));
+    return pick===undefined?free[Math.random()*free.length|0]:pick;
+  };
+  cells.forEach((c,i)=>c.onclick=()=>{
+    if(over||thinking) return;
+    if(at(i)) return toast("That cell is taken.",true);
+    place(i);
+  });
+  cleanup=()=>{ over=true; clearTimeout(thinking); };
+  $("#u").onclick=()=>{
+    if(over||thinking||undoLeft<=0) return toast("No undo available.",true);
+    const m=moves.pop(); if(!m) return toast("Nothing to undo.",true);
+    board[m.row][m.col]=""; placed--; turn=1-turn;
+    if(bot){ const mine=moves.pop(); board[mine.row][mine.col]=""; placed--; turn=0; }   // take back both moves
+    if(undoLeft<99) undoLeft--;
+    paint(); toast(`Undid ${m.symbol} at (${m.row+1},${m.col+1}).`);
+  };
+  $("#q").onclick=()=>finish("Game abandoned.",0,0);
+  $("#b").onclick=()=>show(from);
+  paint();
+}
+
+/* =====================================================================
+   GAME 3: MEMORY MATCH
+   ===================================================================== */
+function playMemory(name,level){
+  stopGame();
+  const diff=diffOf(level), pairs=[4,6,8][diff], icons=["🍎","🚀","👾","⭐","🍒","🎲","💎","🐱"];
+  const face=[]; for(let i=0;i<pairs;i++) face.push(i,i);
+  for(let i=face.length-1;i>0;i--){ const j=Math.random()*(i+1)|0, t=face[i]; face[i]=face[j]; face[j]=t; }
+  let first=-1, found=0, moves=0, lock=false, timer;
+  main.innerHTML=`<div class="panel center"><h2 class="title">Memory Match (${LEVELS[diff]})</h2><span class="chip">${esc(name)} · find all ${pairs} pairs</span><b id="msg"></b>
+  <div class="mem">${face.map((f,i)=>`<button data-i="${i}">${i+1}</button>`).join("")}</div>
+  <div class="row"><button class="btn alt" id="again">New game</button><button class="btn green" id="b">Back</button></div></div>`;
+  const cards=main.querySelectorAll(".mem button");
+  const status=()=>$("#msg").textContent=`Pairs found: ${found}/${pairs}   ·   Moves: ${moves}`;
+  const flip=(i,up)=>{ cards[i].textContent=up?icons[face[i]]:i+1; cards[i].classList.toggle("up",up); };
+  cards.forEach((c,i)=>c.onclick=()=>{
+    if(lock||c.classList.contains("done")) return;
+    if(i===first) return toast("Choose a different card.",true);
+    flip(i,true);
+    if(first<0){ first=i; return; }
+    const a=first; first=-1; moves++;
+    if(face[a]===face[i]){
+      [a,i].forEach(k=>cards[k].classList.add("done")); found++; status();
+      if(found===pairs){
+        const score=Math.max(10,pairs*20-(moves-pairs)*3);
+        recordResult(name,level,score); refresh();
+        $("#msg").textContent=`🎉 All pairs found in ${moves} moves! Score: ${score}`;
+      }
+    } else { lock=true; status(); timer=setTimeout(()=>{ flip(a,false); flip(i,false); lock=false; },900); }
+  });
+  cleanup=()=>clearTimeout(timer);
+  $("#again").onclick=()=>playMemory(name,level);
+  $("#b").onclick=()=>show("play");
+  status();
+}
+
+load();
+show("home");
+const hideLoader=()=>$("#loader").classList.add("hide");
+$("#loader").onclick=hideLoader; setTimeout(hideLoader,3000);
+</script>
+</body>
+</html>
