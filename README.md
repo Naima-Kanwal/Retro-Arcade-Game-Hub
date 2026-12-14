@@ -52,16 +52,6 @@ Open index.html in any modern browser. No installation is needed.
 C++ console version
 Requires a C++ compiler such as g++.
 
-bash
-g++ RetroArcadeHub.cpp -o RetroArcadeHub
-./RetroArcadeHub          # Linux / macOS
-RetroArcadeHub.exe        # Windows
-🗂️ Project Structure
-Retro-Arcade-Game-Hub/
-├── RetroArcadeHub.cpp     # C++ console version
-├── index.html             # Web version (HTML + CSS + JS in one file)
-└── README.md
-
 🏗️ Architecture
 Front end (presentation): menus, game boards, tables, level map and animations, built with HTML, CSS, JavaScript (DOM, Canvas, SVG).
 Back end (logic): registration rules, game engines, scoring, undo, queue handling and shortest-path search, all built on the hand-written data structures.
